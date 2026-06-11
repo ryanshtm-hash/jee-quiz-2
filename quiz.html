@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Quiz</title>
+
+<style>
+
+body{
+background:#111827;
+color:white;
+font-family:Arial;
+padding:20px;
+}
+
+.question{
+background:#1f2937;
+padding:15px;
+margin:15px;
+border-radius:10px;
+}
+
+.timer{
+position:fixed;
+right:20px;
+top:20px;
+background:red;
+padding:10px;
+border-radius:10px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="timer">
+
+Time Left:
+<span id="time">300</span>
+
+</div>
+
+<h1>Welcome {{name}}</h1>
+
+<form action="/result" method="POST">
+
+<input
+type="hidden"
+name="name"
+value="{{name}}">
+
+<div class="question">
+
+<h3>Q1. Angular velocity of 120 rpm?</h3>
+
+<input type="radio" name="q1" value="A">2π<br>
+<input type="radio" name="q1" value="B">4π<br>
+<input type="radio" name="q1" value="C">6π<br>
+<input type="radio" name="q1" value="D">8π
+
+</div>
+
+<div class="question">
+
+<h3>Q2. Frequency of 15 revolutions in 5 s?</h3>
+
+<input type="radio" name="q2" value="A">1 Hz<br>
+<input type="radio" name="q2" value="B">2 Hz<br>
+<input type="radio" name="q2" value="C">3 Hz<br>
+<input type="radio" name="q2" value="D">4 Hz
+
+</div>
+
+<div class="question">
+
+<h3>Q3. 18π radians equals?</h3>
+
+<input type="radio" name="q3" value="A">6 rev<br>
+<input type="radio" name="q3" value="B">9 rev<br>
+<input type="radio" name="q3" value="C">12 rev<br>
+<input type="radio" name="q3" value="D">18 rev
+
+</div>
+
+<div class="question">
+
+<h3>Q4. Angle at 3:00?</h3>
+
+<input type="radio" name="q4" value="A">60°<br>
+<input type="radio" name="q4" value="B">120°<br>
+<input type="radio" name="q4" value="C">90°<br>
+<input type="radio" name="q4" value="D">180°
+
+</div>
+
+<div class="question">
+
+<h3>Q5. Largest angle in ratio 2:3:4?</h3>
+
+<input type="radio" name="q5" value="A">40°<br>
+<input type="radio" name="q5" value="B">60°<br>
+<input type="radio" name="q5" value="C">80°<br>
+<input type="radio" name="q5" value="D">100°
+
+</div>
+
+<button type="submit">
+Submit Test
+</button>
+
+</form>
+
+<script>
+
+let t=300;
+
+setInterval(function(){
+
+t--;
+
+document.getElementById("time").innerHTML=t;
+
+if(t<=0){
+document.forms[0].submit();
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
